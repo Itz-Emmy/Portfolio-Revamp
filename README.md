@@ -4,7 +4,7 @@ A statically generated Astro portfolio using TypeScript and Tailwind CSS.
 
 ## Development
 
-Use Node.js 22.23.4 or newer and npm 9.6.5 or newer.
+Use Node.js 22.23.4 or newer and npm 9.6.5 or newer. The `.nvmrc` file selects Node.js 22.23.4 for version managers and compatible deployment platforms; run `nvm use` if you use nvm. If your hosting or agent-runner environment manages Node independently, set its Node version to at least 22.23.4 as well.
 
 ```sh
 npm install
@@ -14,6 +14,8 @@ npm run build
 ```
 
 Deploy the generated `dist` directory to any static host. Set `SITE_URL` to the production origin when building to enable canonical URLs and absolute Open Graph images. For a subpath deployment, also set `BASE_PATH` (for example, `/Portfolio-Revamp/`). These settings are build-time environment variables.
+
+For Netlify, `netlify.toml` configures the build command, publish directory, and Node version. Connect the site to this repository and deploy its main branch; if Node is set separately in Netlify's environment settings, ensure it is at least 22.23.4.
 
 ## Updating projects
 
