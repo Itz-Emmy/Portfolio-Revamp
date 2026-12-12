@@ -11,21 +11,23 @@ const number = String(project.data.order).padStart(2, "0");
 ---
 
 <article class="project-card">
-  <a class="project-image" href={`${base}projects/${project.id}/`} aria-label={`View ${project.data.title}`}>
-    <img src={`${base}${project.data.image}`} alt={project.data.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
-    <span class="image-arrow" aria-hidden="true">↗</span>
+  <a
+    class="project-card-link"
+    href={project.data.liveUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`${project.data.title}: ${project.data.description} (opens in a new tab)`}
+  >
+    <div class="project-image">
+      <img src={`${base}${project.data.image}`} alt={project.data.imageAlt} width="1200" height="750" loading="lazy" decoding="async" />
+      <span class="image-arrow" aria-hidden="true">↗</span>
+    </div>
+    <div class="project-info">
+      <div>
+        <p class="project-number">PROJECT / {number}</p>
+        <h3>{project.data.title}</h3>
+        <p class="project-description">{project.data.description}</p>
+      </div>
+    </div>
   </a>
-  <div class="project-info">
-    <div>
-      <p class="project-number">PROJECT / {number}</p>
-      <h3><a href={`${base}projects/${project.id}/`}>{project.data.title}</a></h3>
-      <p class="project-description">{project.data.description}</p>
-      {project.data.outcome && <p class="project-description">{project.data.outcome}</p>}
-      {project.data.stack.length > 0 && <ul class="tags">{project.data.stack.map((item) => <li>{item}</li>)}</ul>}
-    </div>
-    <div class="project-links">
-      <a class="text-link project-demo" href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span><span class="sr-only">: {project.data.title} (opens in a new tab)</span></a>
-      {project.data.sourceUrl && <a class="text-link project-demo" href={project.data.sourceUrl} target="_blank" rel="noopener noreferrer">Source ↗<span class="sr-only">: {project.data.title} (opens in a new tab)</span></a>}
-    </div>
-  </div>
 </article>

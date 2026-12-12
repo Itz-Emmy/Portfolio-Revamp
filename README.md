@@ -21,4 +21,4 @@ For Netlify, `netlify.toml` configures the build command, publish directory, and
 
 Add or edit a Markdown file in `src/content/projects/`. The schema in `src/content.config.ts` validates the title, description, image path, image alt text, live URL and display order. Optional `sourceUrl`, `stack`, `problem`, and `outcome` fields appear when provided; the Markdown body appears on the project's detail page. Paths to images refer to files in `public/`.
 
-The original site sources remain at the repository root for reference. The résumé and all original images and icons are preserved under `public/assets/` and `public/img/`. Contact links open the visitor's email or phone app and do not require a hosting-specific form service.
+Project previews and the portrait are served from `public/img/`. Contact links open the visitor's email or phone app and do not require a hosting-specific form service.
