@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Thank you | Emmanuel Agbonyeme" description="Thank you for getting in touch with Emmanuel Agbonyeme.">
+  <main id="main" class="shell contact-content section-pad">
+    <p class="eyebrow">MESSAGE SUBMITTED</p>
+    <h1>Thank you for<br /><em>getting in touch.</em></h1>
+    <p>I’ll read your message and reply to the email address you provided.</p>
+    <a class="button button-primary" href={`${base}#home`}>Back to portfolio <span aria-hidden="true">↗</span></a>
+  </main>
+</BaseLayout>

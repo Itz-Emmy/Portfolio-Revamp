@@ -21,4 +21,14 @@ For Netlify, `netlify.toml` configures the build command, publish directory, and
 
 Add or edit a Markdown file in `src/content/projects/`. The schema in `src/content.config.ts` validates the title, description, image path, image alt text, live URL and display order. Optional `sourceUrl`, `stack`, `problem`, and `outcome` fields appear when provided; the Markdown body appears on the project's detail page. Paths to images refer to files in `public/`.
 
-Project previews and the portrait are served from `public/img/`. Contact links open the visitor's email or phone app and do not require a hosting-specific form service.
+Project previews and the portrait are served from `public/img/`. Direct email and phone links remain available alongside the contact form.
+
+## Contact form deployment
+
+The contact form uses Netlify Forms with Netlify-provided reCAPTCHA 2 and a hidden honeypot. Submissions use a native HTML POST; Netlify validates the CAPTCHA server-side before accepting a message and redirecting to `/contact/thanks/`.
+
+1. In the Netlify site's **Forms** settings, enable form detection and deploy the updated site. Confirm the `contact` form is detected.
+2. In **Forms → Submission notifications**, add an **Email notification** for the `contact` form addressed to `nereus4luv@gmail.com`. Confirm the recipient using Netlify's confirmation email if prompted; if external recipients are unavailable for your team, the address must belong to an active team member. Email delivery is configured in the dashboard, not in source code.
+3. On the deployed site, complete the CAPTCHA and submit a test message. Verify the submission in Netlify, the confirmation page, and the email notification. Also verify a submission without a valid CAPTCHA is rejected.
+
+The CAPTCHA widget and submission handling are injected by Netlify at deploy time and cannot be tested end-to-end using `astro preview`. No CAPTCHA keys are required for Netlify's provided widget. If deploying to another static host, replace the form delivery/CAPTCHA integration first. Visitors can use the direct email link if the CAPTCHA cannot load.

@@ -1,0 +1,38 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<form
+  class="contact-form"
+  name="contact"
+  method="POST"
+  action={`${base}contact/thanks/`}
+  data-netlify="true"
+  data-netlify-recaptcha="true"
+  netlify-honeypot="bot-field"
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p hidden>
+    <label>Leave this field empty: <input name="bot-field" type="text" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <div class="contact-form-fields">
+    <div class="form-field">
+      <label for="contact-name">Name <span>(required)</span></label>
+      <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+    </div>
+    <div class="form-field">
+      <label for="contact-email">Email <span>(required)</span></label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+    </div>
+  </div>
+  <div class="form-field">
+    <label for="contact-message">Message <span>(required)</span></label>
+    <textarea id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
+  </div>
+  <p id="captcha-help" class="form-note">Complete the CAPTCHA below before sending. If it doesn’t load, please email <a href="mailto:nereus4luv@gmail.com">nereus4luv@gmail.com</a> instead.</p>
+  <div class="contact-captcha" aria-describedby="captcha-help">
+    <div data-netlify-recaptcha="true"></div>
+  </div>
+  <button class="button button-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+  <p class="form-note">Your name, email, and message are used to respond to your enquiry. This form uses Netlify Forms and Google reCAPTCHA.</p>
+</form>
