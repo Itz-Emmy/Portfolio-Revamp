@@ -87,7 +87,6 @@ const socialImage = Astro.site ? new URL(`${base}${image}`, Astro.site) : undefi
         window.setTimeout(() => preloader.remove(), 550);
       };
 
-      requestAnimationFrame(() => preloader?.classList.add("is-ready"));
       window.addEventListener("load", dismissPreloader, { once: true });
       window.setTimeout(dismissPreloader, 1800);
       if (document.readyState === "complete") {
