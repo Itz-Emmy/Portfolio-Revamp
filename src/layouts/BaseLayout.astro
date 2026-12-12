@@ -24,7 +24,7 @@ const socialImage = Astro.site ? new URL(`${base}${image}`, Astro.site) : undefi
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="theme-color" content="#F4F3EE" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -97,9 +97,14 @@ const socialImage = Astro.site ? new URL(`${base}${image}`, Astro.site) : undefi
       const button = document.querySelector<HTMLButtonElement>(".theme-button");
       const scheme = window.matchMedia("(prefers-color-scheme: dark)");
       const currentTheme = () => document.documentElement.dataset.theme || (scheme.matches ? "dark" : "light");
-      const updateButton = () => button?.setAttribute("aria-pressed", String(currentTheme() === "dark"));
-      updateButton();
-      scheme.addEventListener("change", updateButton);
+      const updateThemeControls = () => {
+        const isDark = currentTheme() === "dark";
+        button?.setAttribute("aria-pressed", String(isDark));
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+          ?.setAttribute("content", isDark ? "#121412" : "#F4F3EE");
+      };
+      updateThemeControls();
+      scheme.addEventListener("change", updateThemeControls);
       button?.addEventListener("click", () => {
         const next = currentTheme() === "dark" ? "light" : "dark";
         document.documentElement.dataset.theme = next;
@@ -108,7 +113,7 @@ const socialImage = Astro.site ? new URL(`${base}${image}`, Astro.site) : undefi
         } catch {
           // Theme switching remains available for this page view.
         }
-        updateButton();
+        updateThemeControls();
       });
 
       const backToTop = document.querySelector<HTMLAnchorElement>(".back-to-top");
