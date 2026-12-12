@@ -1,0 +1,72 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout>
+  <main id="main">
+    <section id="home" class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> FRONT-END WEB DEVELOPER</p>
+        <h1>Thoughtful websites.<br /><em>Made for people.</em></h1>
+        <p class="hero-intro">Hi, I’m Emmanuel Agbonyeme — a web developer crafting accessible, responsive, and functional user interfaces.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#portfolio">Explore my work <span aria-hidden="true">↘</span></a>
+          <a class="button button-secondary" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-portrait">
+        <div class="portrait-frame"><img src={`${base}img/image01.webp`} alt="Emmanuel Agbonyeme" width="500" height="500" fetchpriority="high" /></div>
+        <p>EMMANUEL AGBONYEME <span> / WEB DEVELOPER</span></p>
+      </div>
+      <div class="hero-bottom"><span>DESIGN WITH PURPOSE. BUILD WITH CARE.</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section id="portfolio" class="work-section section-pad">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / SELECTED WORK</p><h2>Work that speaks<br /><em>for itself.</em></h2></div>
+          <p>A selection of websites and applications I’ve built. Explore the projects and see them in action.</p>
+        </div>
+        <div class="project-grid">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section section-pad">
+      <div class="shell about-grid">
+        <div>
+          <p class="eyebrow">02 / ABOUT ME</p>
+          <h2>A little about<br /><em>the person behind<br />the work.</em></h2>
+        </div>
+        <div class="about-copy">
+          <p class="about-label">AN INSIGHT INTO MY PERSON / EMMANUEL NEREUS AGBONYEME</p>
+          <p>Hi, my name is Emmanuel Agbonyeme. I began developing websites in the year 2020 and over the course of my professional journey, I have always applied technical proficiency to design, develop, and maintain secure websites and web applications. I specialize in crafting accessible, responsive, and functional user interfaces for seamless experiences across all devices.</p>
+          <div class="about-details">
+            <div><span>ROLE</span><strong>Front-End Web Developer</strong></div>
+            <div><span>CORE SKILLS</span><strong>HTML5 · CSS3 · JavaScript</strong></div>
+          </div>
+          <a class="text-link resume-link" href={`${base}assets/Emmanuel-Agbonyeme.pdf`} download>Download résumé <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section section-pad">
+      <div class="shell contact-content">
+        <p class="eyebrow">03 / GET IN TOUCH</p>
+        <h2>Have something<br /><em>in mind?</em></h2>
+        <p>Let’s talk. I’d love to hear from you.</p>
+        <a class="button button-primary" href="mailto:nereus4luv@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+        <div class="contact-details">
+          <div><span>EMAIL</span><a href="mailto:nereus4luv@gmail.com">nereus4luv@gmail.com</a></div>
+          <div><span>PHONE</span><a href="tel:2347033730097">+234(0)7033730097</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

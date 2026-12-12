@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = "Emmanuel Agbonyeme | Web Developer",
+  description = "Emmanuel Agbonyeme is a front-end web developer creating accessible, responsive and functional user interfaces.",
+  image = "img/image01.webp",
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const socialImage = Astro.site ? new URL(`${base}${image}`, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={`${base}img/favicon.ico`} sizes="any" />
+    <script is:inline>
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell nav-inner">
+        <a class="brand" href={`${base}#home`} aria-label="Emmanuel Agbonyeme, home">EA<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href={`${base}#portfolio`}>Work</a>
+          <a href={`${base}#about`}>About</a>
+          <a href={`${base}#contact`}>Contact</a>
+        </nav>
+        <button class="theme-button" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch color theme">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        </button>
+      </div>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <small>© Emmanuel Agbonyeme. {new Date().getFullYear()} All rights reserved</small>
+        <div class="footer-socials" aria-label="Social links">
+          <a href="https://github.com/Itz-Emmy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/emmanuel-agbonyeme-87b38578/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://twitter.com/ose_omoro" target="_blank" rel="noopener noreferrer">Twitter ↗</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>(".theme-button");
+      const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+      const currentTheme = () => document.documentElement.dataset.theme || (scheme.matches ? "dark" : "light");
+      const updateButton = () => button?.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+      updateButton();
+      scheme.addEventListener("change", updateButton);
+      button?.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("portfolio-theme", next);
+        updateButton();
+      });
+    </script>
+  </body>
+</html>
