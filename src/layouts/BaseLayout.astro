@@ -79,19 +79,9 @@ const socialImage = Astro.site ? new URL(`${base}${image}`, Astro.site) : undefi
     </a>
     <script>
       const preloader = document.querySelector<HTMLElement>(".page-preloader");
-      let isPreloaderDismissed = false;
-      const dismissPreloader = () => {
-        if (!preloader || isPreloaderDismissed) return;
-        isPreloaderDismissed = true;
-        preloader.classList.add("is-exiting");
-        window.setTimeout(() => preloader.remove(), 550);
-      };
-
-      window.addEventListener("load", dismissPreloader, { once: true });
-      window.setTimeout(dismissPreloader, 1800);
-      if (document.readyState === "complete") {
-        window.setTimeout(dismissPreloader, 300);
-      }
+      preloader?.addEventListener("animationend", (event) => {
+        if (event.target === preloader) preloader.remove();
+      });
 
       const button = document.querySelector<HTMLButtonElement>(".theme-button");
       const scheme = window.matchMedia("(prefers-color-scheme: dark)");
