@@ -44,13 +44,13 @@ const socialImage = Astro.site ? new URL(`${base}${image}`, Astro.site) : undefi
       }
     </script>
   </head>
-  <body>
+  <body id="top">
     <div class="page-preloader" aria-hidden="true">
       <span class="preloader-mark">EA<span>.</span></span>
       <span class="preloader-caption">THOUGHTFUL WORK, LOADING<span class="preloader-rule"></span></span>
     </div>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header id="top" class="site-header">
+    <header class="site-header">
       <div class="shell nav-inner">
         <a class="brand" href={`${base}#home`} aria-label="Emmanuel Agbonyeme, home">EA<span>.</span></a>
         <nav aria-label="Main navigation">
